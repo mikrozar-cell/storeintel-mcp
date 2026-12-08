@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mikrozar-cell/storeintel-mcp",
+  "title": "StoreIntel MCP (15 Apify B2B & E-Commerce Scrapers)",
+  "description": "All-in-one MCP server wrapping 15 browserless Apify scrapers for B2B lead generation, e-commerce (Shopify, WooCommerce, Etsy), app stores, Reddit buying intent, GitHub, YC, ATS jobs, and technical SEO audits.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/mikrozar-cell/storeintel-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "storeintel-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Your Apify API token from https://console.apify.com/account/integrations ($5/month free credits included).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

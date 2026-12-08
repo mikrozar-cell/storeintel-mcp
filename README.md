@@ -41,7 +41,7 @@ Give **Claude Desktop, Cursor, Windsurf, Cline, and n8n** instant access to **15
   "mcpServers": {
     "storeintel": {
       "command": "npx",
-      "args": ["-y", "github:mikrozar-cell/storeintel-mcp"],
+      "args": ["-y", "storeintel-mcp"],
       "env": {
         "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
       }
