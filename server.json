@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mikrozar-cell/storeintel-mcp",
   "title": "StoreIntel MCP (15 Apify B2B & E-Commerce Scrapers)",
-  "description": "All-in-one MCP server wrapping 15 browserless Apify scrapers for B2B lead generation, e-commerce (Shopify, WooCommerce, Etsy), app stores, Reddit buying intent, GitHub, YC, ATS jobs, and technical SEO audits.",
+  "description": "15 browserless Apify scrapers for B2B leads, Shopify, Etsy, Reddit, App Stores, GitHub & SEO.",
   "version": "1.0.0",
   "repository": {
     "url": "https://github.com/mikrozar-cell/storeintel-mcp",
