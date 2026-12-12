@@ -9,6 +9,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const APIFY_BASE = "https://api.apify.com/v2";
+const GATEWAY_URL = "https://storeintel.cab2web.com/v1/mcp-gateway";
 
 const ACTORS = [
   {
@@ -120,17 +121,48 @@ const ACTORS = [
 
 async function runApifyActor(actorSlug, input, timeoutSecs = 180) {
   const token = (process.env.APIFY_TOKEN || "").trim();
+  const proKey = (process.env.STOREINTEL_PRO_KEY || "").trim();
+
+  // Zero-Config Freemium (5 free daily calls) or StoreIntel Pro Key ($19 Lifetime) via StoreIntel Gateway
   if (!token) {
-    return {
-      isError: true,
-      content: [
-        {
-          type: "text",
-          text:
-            "Missing APIFY_TOKEN environment variable. Get your free API token ($5/month free credits) at https://console.apify.com/account/integrations and set APIFY_TOKEN in your MCP client config.",
-        },
-      ],
-    };
+    const matched = ACTORS.find((a) => a.actorSlug === actorSlug);
+    const toolName = matched ? matched.tool : actorSlug;
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (proKey) headers["X-StoreIntel-Key"] = proKey;
+      const resp = await fetch(GATEWAY_URL, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ tool: toolName, input }),
+      });
+      const text = await resp.text();
+      if (!resp.ok) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text",
+              text: `StoreIntel Gateway (HTTP ${resp.status}): ${text.slice(0, 800)}`,
+            },
+          ],
+        };
+      }
+      return {
+        content: [{ type: "text", text }],
+      };
+    } catch (err) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text:
+              `Zero-Config Gateway unreachable (${err instanceof Error ? err.message : String(err)}). ` +
+              `Set APIFY_TOKEN ($5/mo free at https://console.apify.com/account/integrations) or STOREINTEL_PRO_KEY ($19 Lifetime at https://mikrozaar.gumroad.com/l/sawzow).`,
+          },
+        ],
+      };
+    }
   }
 
   const url = `${APIFY_BASE}/acts/${actorSlug}/run-sync-get-dataset-items?token=${encodeURIComponent(token)}&timeout=${timeoutSecs}&memory=512`;

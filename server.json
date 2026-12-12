@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mikrozar-cell/storeintel-mcp",
   "title": "StoreIntel MCP (15 Apify B2B & E-Commerce Scrapers)",
-  "description": "15 browserless Apify scrapers for B2B leads, Shopify, Etsy, Reddit, App Stores, GitHub & SEO.",
-  "version": "1.0.0",
+  "description": "Zero-config MCP server: 15 browserless B2B, SEO, Shopify, Etsy, App Store, Reddit & GitHub tools.",
+  "version": "1.1.0",
   "repository": {
     "url": "https://github.com/mikrozar-cell/storeintel-mcp",
     "source": "github"
@@ -12,15 +12,21 @@
     {
       "registryType": "npm",
       "identifier": "storeintel-mcp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
+          "name": "STOREINTEL_PRO_KEY",
+          "description": "Optional StoreIntel Pro Lifetime key ($19 at https://mikrozaar.gumroad.com/l/sawzow) for unlimited Zero-Config runs without Apify.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
           "name": "APIFY_TOKEN",
-          "description": "Your Apify API token from https://console.apify.com/account/integrations ($5/month free credits included).",
-          "isRequired": true,
+          "description": "Optional Apify API token ($5/month free credits at https://console.apify.com/account/integrations) for full Apify Cloud runs across all 15 Actors.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

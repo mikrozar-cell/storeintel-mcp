@@ -1,8 +1,8 @@
 {
   "name": "storeintel-mcp",
   "mcpName": "io.github.mikrozar-cell/storeintel-mcp",
-  "version": "1.0.0",
-  "description": "MCP Server for StoreIntel (15 Apify B2B Lead Generation, E-Commerce, App Store, Reddit, GitHub & Technical SEO Scrapers) — works with Claude Desktop, Cursor, Windsurf, Cline, and n8n.",
+  "version": "1.1.0",
+  "description": "Zero-Config MCP Server for StoreIntel (15 Browserless B2B, SEO, E-Commerce, App Store, Reddit & GitHub Scrapers) — works out of the box with Claude Desktop, Cursor, Windsurf, and Cline.",
   "type": "module",
   "main": "index.js",
   "bin": {
