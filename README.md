@@ -3,8 +3,59 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-10b981.svg)](https://modelcontextprotocol.io)
 [![Apify Store](https://img.shields.io/badge/Apify-15%20Actors-ff9013.svg)](https://apify.com/storeintel)
+[![Zero Config](https://img.shields.io/badge/Zero--Config-5%20Free%20Calls%2FDay-0ea5e9.svg)](#zero-config-quick-setup)
 
-Give **Claude Desktop, Cursor, Windsurf, Cline, and n8n** instant access to **15 fast, browserless B2B lead generation, e-commerce, app store, social buying-intent, and technical SEO scrapers** powered by [StoreIntel Labs on Apify](https://apify.com/storeintel).
+Give **Claude Desktop, Cursor, Windsurf, Cline, Codex, and n8n** instant access to **15 fast, browserless B2B lead generation, e-commerce, app store, social buying-intent, and technical SEO scrapers** powered by [StoreIntel Labs on Apify](https://apify.com/storeintel).
+
+**Works out of the box with zero API keys** (5 free daily calls via the StoreIntel Gateway) — or unlock unlimited runs with a [$19 Lifetime Pro Key](https://mikrozaar.gumroad.com/l/sawzow) or your own `APIFY_TOKEN`.
+
+**[Playbooks (8 Ready-to-Use Workflows)](PLAYBOOKS.md)** · **[Agent Guide (`AGENTS.md`)](AGENTS.md)** · **[Live Web SEO Audit](https://storeintel.cab2web.com/audit)** · **[15 MCP Tools](https://mikrozar-cell.github.io/b2b-ecommerce-saas-scrapers-n8n-clay/)**
+
+---
+
+## Zero-Config Quick Setup (No API Key Required)
+
+Add `storeintel-mcp` to `claude_desktop_config.json` or `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "storeintel": {
+      "command": "npx",
+      "args": ["-y", "storeintel-mcp"]
+    }
+  }
+}
+```
+
+### AI-Guided Onboarding (Codex / Claude Code / Cursor)
+
+Clone the repo and open it in your AI coding agent — it reads [`AGENTS.md`](AGENTS.md) and `.agents/skills/` to configure the right workflow for you automatically:
+
+```bash
+git clone https://github.com/mikrozar-cell/storeintel-mcp.git
+cd storeintel-mcp
+```
+
+### Unlimited Runs (Optional)
+
+Add either key inside `"env"` in your MCP config:
+- **`STOREINTEL_PRO_KEY`** — **$19 one-time Lifetime Key** ([Get Pro Key on Gumroad](https://mikrozaar.gumroad.com/l/sawzow)) for unlimited gateway calls.
+- **`APIFY_TOKEN`** — Free `$5/month` Apify credits ([console.apify.com/account/integrations](https://console.apify.com/account/integrations)).
+
+```json
+{
+  "mcpServers": {
+    "storeintel": {
+      "command": "npx",
+      "args": ["-y", "storeintel-mcp"],
+      "env": {
+        "STOREINTEL_PRO_KEY": "YOUR_PRO_KEY_OR_USE_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
 
 ---
 
@@ -31,28 +82,9 @@ Give **Claude Desktop, Cursor, Windsurf, Cline, and n8n** instant access to **15
 
 ---
 
-## Quick Setup (Claude Desktop / Cursor / Windsurf)
+## Ready-to-Use Playbooks ([`PLAYBOOKS.md`](PLAYBOOKS.md))
 
-1. Get your free Apify API token (`$5/month` free credits included) at [console.apify.com/account/integrations](https://console.apify.com/account/integrations).
-2. Add `storeintel-mcp` to your MCP configuration (`claude_desktop_config.json` or `.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "storeintel": {
-      "command": "npx",
-      "args": ["-y", "storeintel-mcp"],
-      "env": {
-        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
-      }
-    }
-  }
-}
-```
-
----
-
-## Example Prompts in Claude / Cursor
+See [`PLAYBOOKS.md`](PLAYBOOKS.md) for 8 copy-pasteable workflows (Shopify/WooCommerce leak audits, Reddit buying-intent sniper, 1–2★ competitor churn poaching, YC/ATS hiring outreach, ASO leads, GitHub maintainer outreach).
 
 - *"Enrich `stripe.com`, `resend.com`, and `linear.app` with business emails, LinkedIn URLs, tech stack, and run a technical SEO audit on each."*
 - *"Monitor `r/SaaS` and `r/shopify` for B2B posts with high buying intent (`b2bIntentOnly: true`)."*
