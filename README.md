@@ -94,6 +94,31 @@ See [`PLAYBOOKS.md`](PLAYBOOKS.md) for 8 copy-pasteable workflows (Shopify/WooCo
 
 ---
 
+## Recommended Infrastructure Partners
+
+Scaling beyond single-IP HTTP limits or scraping heavy JS/anti-bot platforms? Pair `storeintel-mcp` with our benchmarked infrastructure partners:
+
+- **High-Volume Rotating Residential Proxies — [Evomi Core Residential ($0.49/GB)](https://evomi.com?p=SUQCPAUBCX):** Swiss ethical residential proxy pool benchmarked at **99.0% success / 0% blocks** across 100 concurrent B2B, e-commerce, and public API requests (`$0.0027–$0.0569` per 1,000 successful requests at 15x concurrency).
+- **Google Maps, Amazon, Instagram, TikTok & LinkedIn — [Scrape.ly Cloud Actors & MCP](https://scrape.ly?p=SUQCPAUBCX):** 925 managed cloud scrapers with 24/7 automated testing, `$5/mo` free credits, and native hosted MCP (`https://mcp.scrape.ly`) — pairs cleanly alongside `storeintel-mcp` in Claude Desktop & Cursor.
+
+### Dual-MCP Config (StoreIntel + Scrape.ly)
+
+```json
+{
+  "mcpServers": {
+    "storeintel": {
+      "command": "npx",
+      "args": ["-y", "storeintel-mcp"]
+    },
+    "scrapely": {
+      "url": "https://mcp.scrape.ly?token=YOUR_SCRAPELY_API_KEY"
+    }
+  }
+}
+```
+
+---
+
 ## License
 
 MIT © [StoreIntel Labs](https://apify.com/storeintel)

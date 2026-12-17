@@ -102,6 +102,41 @@ List communities/newsletters with creator contact emails, socials, subscriber/me
 
 ---
 
+## 9. Dual-MCP Local Business Lead Generation + Technical SEO Outreach (Scrape.ly MCP + StoreIntel MCP)
+**Best for:** Agencies, local SEO consultants, and B2B outreach teams combining Google Maps / Google Search extraction with deep website enrichment.
+
+Connect both [`storeintel-mcp`](https://github.com/mikrozar-cell/storeintel-mcp) and **[Scrape.ly MCP](https://scrape.ly?p=SUQCPAUBCX)** (`$5/mo` free credits, 925 managed cloud actors):
+
+```json
+{
+  "mcpServers": {
+    "storeintel": {
+      "command": "npx",
+      "args": ["-y", "storeintel-mcp"]
+    },
+    "scrapely": {
+      "url": "https://mcp.scrape.ly?token=YOUR_SCRAPELY_API_KEY"
+    }
+  }
+}
+```
+
+Then run this 2-step prompt in Claude Desktop or Cursor:
+
+```text
+Step 1 (Scrape.ly MCP): Run `cornerledger~google-maps-scraper` for "specialty coffee Zurich" (max 10 places) to extract business names, ratings, review counts, phone numbers, and websites.
+Step 2 (StoreIntel MCP): For every extracted website domain, run `enrich_website_contacts_tech` and `audit_website_technical_seo`.
+Output a prioritized outreach table sorted by lowest SEO score first:
+- Business Name, Google Rating & Reviews
+- Website, Verified Email & Social Handles
+- Detected CMS/Ad Stack (Shopify, WooCommerce, GA4, Meta Pixel)
+- Technical SEO Score (0-100) + Top 2 Concrete Fixes
+```
+
+> **Scaling pure HTTP requests?** For high-volume B2B/e-commerce/API enrichment without single-IP rate limits, pair your scrapers with **[Evomi Core Residential ($0.49/GB)](https://evomi.com?p=SUQCPAUBCX)** (benchmarked at 99% success / 0% blocks at `$0.0027–$0.0569` per 1,000 successful requests).
+
+---
+
 ## Need Unlimited Bulk Runs?
 - **Zero-Config Free:** 5 calls/day out of the box (`npx -y storeintel-mcp`).
 - **Lifetime Pro Key ($19 one-time):** [Get `STOREINTEL_PRO_KEY` on Gumroad](https://mikrozaar.gumroad.com/l/sawzow).
