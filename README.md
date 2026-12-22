@@ -9,7 +9,7 @@ Give **Claude Desktop, Cursor, Windsurf, Cline, Codex, and n8n** instant access 
 
 **Works out of the box with zero API keys** (5 free daily calls via the StoreIntel Gateway) — or unlock unlimited runs with a [$19 Lifetime Pro Key](https://mikrozaar.gumroad.com/l/sawzow) or your own `APIFY_TOKEN`.
 
-**[Playbooks (9 Ready-to-Use Workflows)](PLAYBOOKS.md)** · **[Agent Guide (`AGENTS.md`)](AGENTS.md)** · **[Live Web SEO Audit](https://storeintel.cab2web.com/audit)** · **[15 MCP Tools](https://mikrozar-cell.github.io/b2b-ecommerce-saas-scrapers-n8n-clay/)**
+**[Playbooks (9 Ready-to-Use Workflows)](PLAYBOOKS.md)** · **[Python Starter Scripts (`examples/`)](examples/)** · **[Agent Guide (`AGENTS.md`)](AGENTS.md)** · **[Live Web SEO Audit](https://storeintel.cab2web.com/audit)** · **[15 MCP Tools](https://mikrozar-cell.github.io/b2b-ecommerce-saas-scrapers-n8n-clay/)**
 
 <p align="center">
   <img src="assets/storeintel_mcp_demo.gif" alt="StoreIntel MCP Live Demo — Connect, Run Pure-HTTP SEO Audit, Export Verified Leads" width="900" />
