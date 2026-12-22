@@ -1,0 +1,49 @@
+category,url,mode,http_status,valid_content,reason,latency_s,kb,title
+Amazon Products,https://www.amazon.com/dp/B08N5WRWNW,brightdata_web_unlocker,200,False,thin_payload,1.52,2.2,Page Not Found
+Amazon Products,https://www.amazon.com/dp/B08N5WRWNW,direct_httpx,200,False,thin_payload,0.64,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B09G9FPHY6,brightdata_web_unlocker,200,True,ok,20.6,1773.4,"Amazon.com : Apple iPad (9th Generation): with A13 Bionic chip, 10.2-inch Retina Display, "
+Amazon Products,https://www.amazon.com/dp/B09G9FPHY6,direct_httpx,200,False,thin_payload,0.76,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B09XS7JWHH,brightdata_web_unlocker,200,False,thin_payload,4.77,0.1,
+Amazon Products,https://www.amazon.com/dp/B09XS7JWHH,direct_httpx,200,False,thin_payload,1.34,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B0B7CPSN2K,brightdata_web_unlocker,200,True,ok,26.86,2168.9,"Amazon.com: WD_BLACK SN850X 1TB NVMe SSD with Heatsink - M.2 2280, Up to 7,300 MB/s Read s"
+Amazon Products,https://www.amazon.com/dp/B0B7CPSN2K,direct_httpx,200,False,thin_payload,0.54,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B0BDHWDR12,brightdata_web_unlocker,200,True,ok,6.62,1160.0,"Amazon.com: Apple AirPods Pro (2nd Gen) Wireless Earbuds, Up to 2X More Active Noise Cance"
+Amazon Products,https://www.amazon.com/dp/B0BDHWDR12,direct_httpx,200,False,thin_payload,0.73,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B0BSHF7WHW,brightdata_web_unlocker,200,False,thin_payload,7.83,0.0,
+Amazon Products,https://www.amazon.com/dp/B0BSHF7WHW,direct_httpx,200,False,thin_payload,1.31,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B0C8PSMPTH,brightdata_web_unlocker,200,True,ok,3.85,1916.4,"Amazon.com: Beats Studio Pro Over-Ear Headphones - 40H Battery, ANC - Sandstone | USB-C Lo"
+Amazon Products,https://www.amazon.com/dp/B0C8PSMPTH,direct_httpx,200,False,thin_payload,0.42,3.7,Amazon.com
+Amazon Products,https://www.amazon.com/dp/B0D1XD1ZV3,brightdata_web_unlocker,200,True,ok,11.81,1761.9,"Amazon.com: Apple AirPods Pro 2 Wireless Earbuds, Active Noise Cancellation, Hearing Aid F"
+Amazon Products,https://www.amazon.com/dp/B0D1XD1ZV3,direct_httpx,200,False,thin_payload,1.34,3.7,Amazon.com
+Jobs & Local (Cloudflare/DataDome),https://www.indeed.com/jobs?q=data+engineer&l=New+York,brightdata_web_unlocker,200,True,ok,20.8,1209.8,Encuentra nuevas ofertas de Data engineer en New York State. ¡Postúlate Ahora! - Indeed
+Jobs & Local (Cloudflare/DataDome),https://www.indeed.com/jobs?q=data+engineer&l=New+York,direct_httpx,403,False,http_403,0.36,26.9,Security Check - Indeed.com
+Jobs & Local (Cloudflare/DataDome),https://www.indeed.com/jobs?q=python+developer&l=Remote,brightdata_web_unlocker,200,True,ok,13.02,1187.2,Encuentra nuevas ofertas de Python developer en Remote. ¡Postúlate Ahora! - Indeed
+Jobs & Local (Cloudflare/DataDome),https://www.indeed.com/jobs?q=python+developer&l=Remote,direct_httpx,403,False,http_403,0.31,26.8,Security Check - Indeed.com
+Jobs & Local (Cloudflare/DataDome),https://www.yelp.com/search?find_desc=Coffee&find_loc=San+Francisco%2C+CA,brightdata_web_unlocker,200,True,ok,31.12,1189.3,
+Jobs & Local (Cloudflare/DataDome),https://www.yelp.com/search?find_desc=Coffee&find_loc=San+Francisco%2C+CA,direct_httpx,403,False,http_403,0.65,0.8,yelp.com
+Jobs & Local (Cloudflare/DataDome),https://www.yelp.com/search?find_desc=Plumbers&find_loc=Austin%2C+TX,brightdata_web_unlocker,200,True,ok,26.48,1969.6,
+Jobs & Local (Cloudflare/DataDome),https://www.yelp.com/search?find_desc=Plumbers&find_loc=Austin%2C+TX,direct_httpx,403,False,http_403,0.55,0.8,yelp.com
+Search SERPs,https://www.bing.com/search?q=automated+technical+seo+audit+tool,brightdata_web_unlocker,200,True,ok,2.82,600.0,automated technical seo audit tool - Search
+Search SERPs,https://www.bing.com/search?q=automated+technical+seo+audit+tool,direct_httpx,200,True,ok,0.57,119.0,automated technical seo audit tool - Search
+Search SERPs,https://www.bing.com/search?q=best+python+web+scraping+api,brightdata_web_unlocker,200,True,ok,23.3,123.8,best python web scraping api - Поиск
+Search SERPs,https://www.bing.com/search?q=best+python+web+scraping+api,direct_httpx,200,True,ok,0.55,119.4,best python web scraping api - Search
+Search SERPs,https://www.bing.com/search?q=model+context+protocol+mcp+server,brightdata_web_unlocker,200,True,ok,3.11,493.2,model context protocol mcp server - Search
+Search SERPs,https://www.bing.com/search?q=model+context+protocol+mcp+server,direct_httpx,200,True,ok,0.47,118.6,model context protocol mcp server - Search
+Search SERPs,https://www.bing.com/search?q=shopify+competitor+price+monitoring,brightdata_web_unlocker,200,True,ok,3.18,473.9,shopify competitor price monitoring - Search
+Search SERPs,https://www.bing.com/search?q=shopify+competitor+price+monitoring,direct_httpx,200,True,ok,0.66,113.1,shopify competitor price monitoring - Search
+US E-commerce (PerimeterX/Akamai),https://www.homedepot.com/s/cordless+drill,brightdata_web_unlocker,200,True,ok,16.5,1331.8,
+US E-commerce (PerimeterX/Akamai),https://www.homedepot.com/s/cordless+drill,direct_httpx,403,False,http_403,0.36,0.4,Access Denied
+US E-commerce (PerimeterX/Akamai),https://www.homedepot.com/s/laser+level,brightdata_web_unlocker,200,True,ok,13.03,1568.4,
+US E-commerce (PerimeterX/Akamai),https://www.homedepot.com/s/laser+level,direct_httpx,403,False,http_403,0.42,0.4,Access Denied
+US E-commerce (PerimeterX/Akamai),https://www.target.com/s?searchTerm=air+fryer,brightdata_web_unlocker,200,True,ok,10.71,1235.2,"""air fryer"" : Target"
+US E-commerce (PerimeterX/Akamai),https://www.target.com/s?searchTerm=air+fryer,direct_httpx,200,True,ok,1.14,130.0,&quot;air fryer&quot; : Target
+US E-commerce (PerimeterX/Akamai),https://www.target.com/s?searchTerm=bluetooth+speaker,brightdata_web_unlocker,200,True,ok,15.86,1178.7,"""bluetooth speaker"" : Target"
+US E-commerce (PerimeterX/Akamai),https://www.target.com/s?searchTerm=bluetooth+speaker,direct_httpx,200,True,ok,1.05,129.7,&quot;bluetooth speaker&quot; : Target
+US E-commerce (PerimeterX/Akamai),https://www.target.com/s?searchTerm=coffee+maker,brightdata_web_unlocker,0,False,ReadTimeout,65.64,0.0,
+US E-commerce (PerimeterX/Akamai),https://www.target.com/s?searchTerm=coffee+maker,direct_httpx,200,True,ok,1.2,129.7,&quot;coffee maker&quot; : Target
+US E-commerce (PerimeterX/Akamai),https://www.walmart.com/search?q=mechanical+keyboard,brightdata_web_unlocker,200,True,ok,38.76,1567.7,mechanical keyboard - Walmart.com
+US E-commerce (PerimeterX/Akamai),https://www.walmart.com/search?q=mechanical+keyboard,direct_httpx,200,True,ok,2.92,1637.2,mechanical keyboard - Walmart.com
+US E-commerce (PerimeterX/Akamai),https://www.walmart.com/search?q=usb+c+hub,brightdata_web_unlocker,200,True,ok,24.41,1374.5,usb c hub - Walmart.com
+US E-commerce (PerimeterX/Akamai),https://www.walmart.com/search?q=usb+c+hub,direct_httpx,200,True,ok,2.6,1366.4,usb c hub - Walmart.com
+US E-commerce (PerimeterX/Akamai),https://www.walmart.com/search?q=wireless+mouse,brightdata_web_unlocker,200,True,ok,20.93,1452.0,wireless mouse - Walmart.com
+US E-commerce (PerimeterX/Akamai),https://www.walmart.com/search?q=wireless+mouse,direct_httpx,200,True,ok,3.21,1439.0,wireless mouse - Walmart.com

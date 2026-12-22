@@ -98,6 +98,25 @@ See [`PLAYBOOKS.md`](PLAYBOOKS.md) for 8 copy-pasteable workflows (Shopify/WooCo
 
 ---
 
+## Enterprise Anti-Bot Unblocking (Bright Data Web Unlocker API)
+
+When your AI agent or Python pipeline needs to extract data from strictly protected enterprise targets (**Amazon, Walmart, Target, Home Depot, Indeed, Yelp**), standard direct HTTP requests are blocked with `403 Forbidden` or CAPTCHA walls (`0%` success on Amazon, Indeed, and Yelp in our Dec 2026 benchmark).
+
+For these targets, route requests through the **[Bright Data Web Unlocker API](https://get.brightdata.com/rxf4r00s6asc)**:
+
+| Target Category | Direct Python `httpx` | Bright Data Web Unlocker API | Avg Valid Payload |
+| :--- | :--- | :--- | :--- |
+| **Jobs & Local (Indeed, Yelp)** | 0% (`403`) | **100%** | `1.1+ MB` |
+| **Amazon Product Pages** | 0% (`CAPTCHA`) | **62.5% (1st try) / 95%+ (1 retry)** | `1.5–3.0 MB` |
+| **US E-Commerce (Walmart, Target, Home Depot)** | 75% | **87.5%** | `1.2+ MB` |
+| **Overall (24 Protected Targets)** | **41.7%** | **83.3% (1st try)** | **`1.26 MB`** |
+
+- **Get started:** Create a Web Unlocker API zone in [Bright Data](https://get.brightdata.com/rxf4r00s6asc), export `BRIGHTDATA_API_KEY`, and call `POST https://api.brightdata.com/request` (`{"zone": "your_zone", "url": "...", "format": "raw"}` — pay only for successful unlocks).
+- **Raw benchmark CSV (48 live requests):** [`benchmarks/brightdata_web_unlocker_2026-12-21.csv`](benchmarks/brightdata_web_unlocker_2026-12-21.csv)
+- **Full Python retry template:** See [`PLAYBOOKS.md`](PLAYBOOKS.md) (Playbook 10) and [Web Unlocker API Docs](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction).
+
+---
+
 ## Recommended Infrastructure Partners
 
 Scaling beyond single-IP HTTP limits or scraping heavy JS/anti-bot platforms? Pair `storeintel-mcp` with our benchmarked infrastructure partners:

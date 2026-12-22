@@ -142,3 +142,36 @@ Output a prioritized outreach table sorted by lowest SEO score first:
 - **Lifetime Pro Key ($19 one-time):** [Get `STOREINTEL_PRO_KEY` on Gumroad](https://mikrozaar.gumroad.com/l/sawzow).
 - **Apify BYO Token ($5/mo free):** [Get `APIFY_TOKEN`](https://console.apify.com/account/integrations).
 - **Interactive Web Audit:** [storeintel.cab2web.com/audit](https://storeintel.cab2web.com/audit)
+
+
+---
+
+## Playbook 10: Enterprise Anti-Bot Unblocking (Bright Data Web Unlocker API)
+
+Use this hybrid pattern when your MCP workflow or Python pipeline hits `403` / `CAPTCHA` / Cloudflare / PerimeterX blocks on **Amazon, Indeed, Yelp, Walmart, Target, or Home Depot**:
+
+```python
+import os
+import httpx
+
+def fetch_unlocked_html(url: str, retries: int = 2) -> str:
+    endpoint = "https://api.brightdata.com/request"
+    headers = {
+        "Authorization": f"Bearer {os.environ['BRIGHTDATA_API_KEY']}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "zone": os.environ.get("BRIGHTDATA_ZONE", "storeintel_unlocker"),
+        "url": url,
+        "format": "raw",
+    }
+    for _ in range(retries):
+        r = httpx.post(endpoint, headers=headers, json=payload, timeout=60.0)
+        if r.status_code == 200 and len(r.text) > 5000:
+            return r.text
+    raise RuntimeError(f"Failed to unlock {url}")
+```
+
+- **Sign up / Free trial:** [Bright Data Web Unlocker API](https://get.brightdata.com/rxf4r00s6asc)
+- **Docs:** [Bright Data Web Unlocker Documentation](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction)
+- **Raw 48-request benchmark CSV:** [`benchmarks/brightdata_web_unlocker_2026-12-21.csv`](benchmarks/brightdata_web_unlocker_2026-12-21.csv)
