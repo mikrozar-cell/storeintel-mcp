@@ -102,7 +102,7 @@ See [`PLAYBOOKS.md`](PLAYBOOKS.md) for 8 copy-pasteable workflows (Shopify/WooCo
 
 When your AI agent or Python pipeline needs to extract data from strictly protected enterprise targets (**Amazon, Walmart, Target, Home Depot, Indeed, Yelp**), standard direct HTTP requests are blocked with `403 Forbidden` or CAPTCHA walls (`0%` success on Amazon, Indeed, and Yelp in our Dec 2026 benchmark).
 
-For these targets, route requests through the **[Bright Data Web Unlocker API](https://get.brightdata.com/rxf4r00s6asc)**:
+For these targets, route requests through the **[Bright Data Web Unlocker API](https://get.brightdata.com/wdmpo)**:
 
 | Target Category | Direct Python `httpx` | Bright Data Web Unlocker API | Avg Valid Payload |
 | :--- | :--- | :--- | :--- |

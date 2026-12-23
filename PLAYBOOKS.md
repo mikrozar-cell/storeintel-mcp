@@ -172,6 +172,6 @@ def fetch_unlocked_html(url: str, retries: int = 2) -> str:
     raise RuntimeError(f"Failed to unlock {url}")
 ```
 
-- **Sign up / Free trial:** [Bright Data Web Unlocker API](https://get.brightdata.com/rxf4r00s6asc)
+- **Sign up / Free trial:** [Bright Data Web Unlocker API](https://get.brightdata.com/wdmpo)
 - **Docs:** [Bright Data Web Unlocker Documentation](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction)
 - **Raw 48-request benchmark CSV:** [`benchmarks/brightdata_web_unlocker_2026-12-21.csv`](benchmarks/brightdata_web_unlocker_2026-12-21.csv)
