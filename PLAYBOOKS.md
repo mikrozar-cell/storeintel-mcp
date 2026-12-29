@@ -175,3 +175,50 @@ def fetch_unlocked_html(url: str, retries: int = 2) -> str:
 - **Sign up / Free trial:** [Bright Data Web Unlocker API](https://get.brightdata.com/wdmpo)
 - **Docs:** [Bright Data Web Unlocker Documentation](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction)
 - **Raw 48-request benchmark CSV:** [`benchmarks/brightdata_web_unlocker_2026-12-21.csv`](benchmarks/brightdata_web_unlocker_2026-12-21.csv)
+
+---
+
+## Playbook 11 — Internet-Scale Tech-Stack Discovery + Pure-HTTP Enrichment (Netlas.io API)
+
+**Goal:** Discover fresh hosts running a specific tech stack (e.g., `Shopify + Klaviyo`, `Next.js + Stripe`, or regional `.cz` stores) in under 2 seconds without scraping Google, then enrich them with `storeintel-mcp` pure-HTTP SEO & contact audits.
+
+### Stage 1: Discovery via Netlas.io REST API (`pip install httpx`)
+
+```python
+import os
+import httpx
+
+NETLAS_API_KEY = os.environ["NETLAS_API_KEY"]
+
+def discover_responses_via_netlas(query: str, start: int = 0) -> list[dict]:
+    """Query Netlas.io internet scan responses by HTTP headers, body, SSL, or country."""
+    r = httpx.get(
+        "https://app.netlas.io/api/responses/",
+        headers={"X-API-Key": NETLAS_API_KEY, "Accept": "application/json"},
+        params={
+            "q": query,
+            "fields": "host,ip,geo.country,isp,http.title",
+            "start": start,
+        },
+        timeout=25.0,
+    )
+    r.raise_for_status()
+    return [
+        {
+            "host": item["data"]["host"],
+            "ip": item["data"].get("ip", ""),
+            "country": (item["data"].get("geo") or {}).get("country", ""),
+            "isp": item["data"].get("isp", ""),
+        }
+        for item in r.json().get("items", [])
+        if item.get("data", {}).get("host")
+    ]
+```
+
+### Stage 2: Pure-HTTP Enrichment (`storeintel-mcp`)
+
+Pass the discovered hostnames into `audit_website_technical_seo` or `enrich_website_contacts_tech` inside Claude Desktop, Cursor, or n8n (zero headless Chrome required).
+
+- **Netlas.io API Docs:** [docs.netlas.io](https://docs.netlas.io/)
+- **Start discovering with Netlas.io:** [netlas.io](https://netlas.io/?utm_source=storeintel&utm_medium=benchmark)
+- **Anonymized 20-host benchmark summary (PII redacted):** [`benchmarks/netlas_discovery_redacted_summary_2026-12-23.csv`](benchmarks/netlas_discovery_redacted_summary_2026-12-23.csv)

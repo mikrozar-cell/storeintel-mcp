@@ -1,0 +1,21 @@
+sample_id,isp,live_http_status,enrich_latency_s,seo_score,seo_issues,homepage_email_detected
+sample_01,Cloudflare,200,1.55,78,title_len(65); missing_h1,no
+sample_02,Cloudflare,200,1.81,78,title_len(0); missing_h1,no
+sample_03,Cloudflare,200,1.36,80,missing_h1; no_json_ld,no
+sample_04,Cloudflare,200,1.40,80,missing_h1; no_json_ld,no
+sample_05,Cloudflare,200,1.33,82,title_len(78); no_json_ld,no
+sample_06,Cloudflare,200,1.10,88,missing_h1,no
+sample_07,Cloudflare,200,1.69,90,title_len(21),no
+sample_08,Cloudflare,200,1.33,90,title_len(82),no
+sample_09,Cloudflare,200,2.33,90,title_len(69),no
+sample_10,Cloudflare,200,1.53,90,title_len(87),no
+sample_11,Cloudflare,200,1.54,90,title_len(10),no
+sample_12,Cloudflare,200,1.86,90,title_len(77),yes
+sample_13,Cloudflare,200,1.47,90,title_len(65),no
+sample_14,Cloudflare,200,1.63,92,no_json_ld,no
+sample_15,Cloudflare,200,1.27,100,clean,yes
+sample_16,Cloudflare,200,1.79,100,clean,no
+sample_17,Cloudflare,200,2.23,100,clean,no
+sample_18,Cloudflare,200,1.76,100,clean,no
+sample_19,Cloudflare,200,1.40,100,clean,no
+sample_20,Cloudflare,200,1.58,100,clean,yes

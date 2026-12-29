@@ -9,7 +9,7 @@ Give **Claude Desktop, Cursor, Windsurf, Cline, Codex, and n8n** instant access 
 
 **Works out of the box with zero API keys** (5 free daily calls via the StoreIntel Gateway) — or unlock unlimited runs with a [$19 Lifetime Pro Key](https://mikrozaar.gumroad.com/l/sawzow) or your own `APIFY_TOKEN`.
 
-**[Playbooks (9 Ready-to-Use Workflows)](PLAYBOOKS.md)** · **[Python Starter Scripts (`examples/`)](examples/)** · **[Agent Guide (`AGENTS.md`)](AGENTS.md)** · **[Live Web SEO Audit](https://storeintel.cab2web.com/audit)** · **[15 MCP Tools](https://mikrozar-cell.github.io/b2b-ecommerce-saas-scrapers-n8n-clay/)**
+**[Playbooks (11 Ready-to-Use Workflows)](PLAYBOOKS.md)** · **[Python Starter Scripts (`examples/`)](examples/)** · **[Agent Guide (`AGENTS.md`)](AGENTS.md)** · **[Live Web SEO Audit](https://storeintel.cab2web.com/audit)** · **[15 MCP Tools](https://mikrozar-cell.github.io/b2b-ecommerce-saas-scrapers-n8n-clay/)**
 
 <p align="center">
   <img src="assets/storeintel_mcp_demo.gif" alt="StoreIntel MCP Live Demo — Connect, Run Pure-HTTP SEO Audit, Export Verified Leads" width="900" />
@@ -114,6 +114,17 @@ For these targets, route requests through the **[Bright Data Web Unlocker API](h
 - **Get started:** Create a Web Unlocker API zone in [Bright Data](https://get.brightdata.com/rxf4r00s6asc), export `BRIGHTDATA_API_KEY`, and call `POST https://api.brightdata.com/request` (`{"zone": "your_zone", "url": "...", "format": "raw"}` — pay only for successful unlocks).
 - **Raw benchmark CSV (48 live requests):** [`benchmarks/brightdata_web_unlocker_2026-12-21.csv`](benchmarks/brightdata_web_unlocker_2026-12-21.csv)
 - **Full Python retry template:** See [`PLAYBOOKS.md`](PLAYBOOKS.md) (Playbook 10) and [Web Unlocker API Docs](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction).
+
+---
+
+## Internet-Scale Tech-Stack & Domain Discovery (Netlas.io REST API)
+
+Need to discover fresh e-commerce stores, SaaS apps, or regional hosts by exact HTTP headers, JS libraries, SSL certificates, or country before running `storeintel-mcp` audits?
+
+Pair `storeintel-mcp` with **[Netlas.io — Exposure Intelligence at Internet Scale](https://netlas.io/?utm_source=storeintel&utm_medium=benchmark)** (benchmarked on 23-Dec-26 via `/api/responses_count/` estimated matching HTTP responses):
+- **521,185** WooCommerce responses (`3.06s`), **122,882** Shopify responses (`1.91s`), **9,830** Shopify + Klaviyo responses (`0.63s`), **1,441** Next.js + Stripe responses (`1.14s`).
+- **20/20 (100%)** sampled response records verified live `HTTP 200 OK` in a `4.84s` end-to-end discovery + pure-HTTP SEO enrichment run.
+- **Anonymized benchmark summary & Stage 1/2 workflow:** See [`PLAYBOOKS.md`](PLAYBOOKS.md) (Playbook 11), [`benchmarks/netlas_discovery_redacted_summary_2026-12-23.csv`](benchmarks/netlas_discovery_redacted_summary_2026-12-23.csv), and [Netlas.io API Docs](https://docs.netlas.io/).
 
 ---
 
